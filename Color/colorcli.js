@@ -11,7 +11,8 @@ if ((id & 1) == 0) {
 }
 }
 
-var hexc = localStorage.colors;
+// Applies the visitor's saved theme (see ColorSetter.js). Key must match ThemeKey there.
+var hexc = localStorage.theme;
 if (hexc) {
 	let root = document.querySelector(':root').style;
 	for (let i = 0; i < 10; i++) {

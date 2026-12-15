@@ -1,28 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- ******************************************************************** Head ********************************************************************** -->
 <head>
-<title> Representation </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Representation Works | MainIntelligence</title>
 <meta name="description" content="Representations, Binary, and SEMAK">
 <meta name="keywords" content="SEMAK, theory, tutorial, representation, COSM, binary">
 <meta property="og:title" content="Representation and SEMAK">
-<script type="text/javascript" src='/common.js'></script>
+<link rel="icon" href="/Common/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+<link rel="stylesheet" href="/Common/main.css">
+<link rel="stylesheet" href="/Common/nav.css">
+<script src="/Color/colorcli.js"></script>
+<script src="/common.js"></script>
 </head>
+<body>
 
-<nav class="topnav"> 
-<div class="navClassCont">
-<p> Navigate </p>
-<div class="dropTopNav">
-<p> Nowhere to go! </p>
-</div>
-</div>
-<div class="navClassCont" style="left: 50vw;">
-<a href="https://mainintelligence.org/"> Home </a>
-</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">MI</span>MainIntelligence</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/Service/CompSvc.html">Computer help</a></li>
+        <li><a href="/Proj/SEMAK/DIBKOFSEMA.html" aria-current="page">SEMAK project</a></li>
+        <li><a href="/Color/colorpage.html">Theme</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="SEMAK">
+  <div class="wrap">
+    <ul>
+        <li><span>SEMAK</span></li>
+        <li><a href="/Proj/SEMAK/DIBKOFSEMA.html">Overview</a></li>
+        <li><a href="/Proj/SEMAK/Theory.html">Theory</a></li>
+        <li><a href="/Proj/SEMAK/RepBin.html" aria-current="page">Representation</a></li>
+        <li><a href="/Proj/SEMAK/Category.html">Categories</a></li>
+        <li><span>Documentation <span class="soon">Soon</span></span></li>
+        <li><span>Information and the world <span class="soon">Soon</span></span></li>
+    </ul>
+  </div>
 </nav>
 
-<body>
-<div class="main_title"><h1>How Representation Works - How SEMAK represents</h1></div>
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="/Proj/SEMAK/Theory.html">SEMAK theory</a></p>
+      <h1>How representation works</h1>
+      <p class="lede">Symbols, binary, and how SEMAK represents information.</p>
+    </div>
+    <article class="prose">
 <p>Let's get right down to it. Representation is about two things:<ol>
 <li>Assigning symbols to concepts</li>
 <li>Composing primitive concepts (and their symbols) across categories to represent composite concepts.</li>
@@ -109,4 +139,16 @@ Notice the categorical storage engine inputs and outputs are only reasonably lin
 </ul>
 You get access to all the things a processor can do dynamically with the execution and computation modules. In fact, we could implement our categorical stuff within the execution language and computation module, provided we have access to a basic source of memory. So why implement our categorical COSM in C++ instead of making it an addition defined in the SEMAK language? It has to do with the fact that the concept of a category, and categorical representation, encompasses much more than the concept of memory, so much more that memory can just be thought of as space where categorical and objective information can be stored, or also as something handled entirely (carefully and semi-implicitly) by the categorical processor. The essence of categorization and category definitions are to maximize the amount of information implicit in the structure itself, in doing so you'll see we save a lot of data and get a lot of capability in one place.
 </p>
-</body></html>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>MainIntelligence, Brockville, Ontario. <a href="mailto:sketch@mainintelligence.org">sketch@mainintelligence.org</a></span>
+    <span>Prefer different colours? <a href="/Color/colorpage.html">Customize the theme</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

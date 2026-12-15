@@ -1,29 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- ******************************************************************** Head ********************************************************************** -->
 <head>
-<title>Categories</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categories | MainIntelligence</title>
 <meta name="description" content="Categories as a concept and in the SEMAK system">
 <meta name="keywords" content="SEMAK, theory, category, categories, tutorial">
 <meta property="og:title" content="Categories in SEMAK">
-<script type="text/javascript" src="/common.js"></script>
-<script type="text/javascript" src="/load-mathjax.js"></script>
+<link rel="icon" href="/Common/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+<link rel="stylesheet" href="/Common/main.css">
+<link rel="stylesheet" href="/Common/nav.css">
+<script src="/Color/colorcli.js"></script>
+<script src="/common.js"></script>
+<script src="/load-mathjax.js"></script>
 </head>
+<body>
 
-<nav class="topnav"> 
-<div class="navClassCont">
-<p> Navigate </p>
-<div class="dropTopNav">
-<p> Nowhere to go! </p>
-</div>
-</div>
-<div class="navClassCont" style="left: 50vw;">
-<a href="https://www.mainintelligence.org/"> Home </a>
-</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">MI</span>MainIntelligence</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/Service/CompSvc.html">Computer help</a></li>
+        <li><a href="/Proj/SEMAK/DIBKOFSEMA.html" aria-current="page">SEMAK project</a></li>
+        <li><a href="/Color/colorpage.html">Theme</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="SEMAK">
+  <div class="wrap">
+    <ul>
+        <li><span>SEMAK</span></li>
+        <li><a href="/Proj/SEMAK/DIBKOFSEMA.html">Overview</a></li>
+        <li><a href="/Proj/SEMAK/Theory.html">Theory</a></li>
+        <li><a href="/Proj/SEMAK/RepBin.html">Representation</a></li>
+        <li><a href="/Proj/SEMAK/Category.html" aria-current="page">Categories</a></li>
+        <li><span>Documentation <span class="soon">Soon</span></span></li>
+        <li><span>Information and the world <span class="soon">Soon</span></span></li>
+    </ul>
+  </div>
 </nav>
 
-<body>
-<div class="main_title"><h1>Categories</h1></div>
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="/Proj/SEMAK/Theory.html">SEMAK theory</a></p>
+      <h1>Categories</h1>
+      <p class="lede">Categories as a concept, and how they work in the SEMAK system.</p>
+    </div>
+    <article class="prose">
 <p>The idea of categories is to make a super-structure where as much information as possible is implicit in the structure (deduced using what is specified, rather than explicitly specified). In SEMAK, we want a structure that can incorporate <b>any</b> information into the system in a very usable and efficient way. With that, there is the point that we need to implement some things in C++ either to make certain functionality accessible or to make it happen super fast. Imagine something like doing a fourier transform on a sound signal with some pattern matching on the major frequencies over time to try and form symbols at a small level and a kind of "story" of events at the higher level, all while informing the more cognizant and delegative part of the system when something important enough occurs. Forming a symbol at the small level can mean any way we find to represent noteworthy information as a part of the story or a message to the more cognitive part of the system. Two microphones pointing in opposite directions can give a pretty good sense of where an audio source is, there might be a symbol that goes into the story when a sensory (acoustic in this example) thread detects an audio source with some sort of weird property (maybe it sounded like it came from an unexpected location, or doesn't match up with any known sound patterns, or something has moved somewhere, any number of things really). Maybe we want these parts of the system to communicate based on all having access to the same categorical information, that way a sensory system could specify a story almost like code, it could give a code to represent adding a new entity into the story, then it could algorithmically specify the details (like category, instance data, etc.).
 </p>
 <p>The possibilities are endless anyways, especially since I plan to put the source code out so that people can tweak and extend the system as they please. If you remember that part of my rant about AIs hopping into systems running on different hardware, then maybe you've already got a sense about how categorization makes that feasible (even when people extend their system). You can categorize things like interfaces implemented in C++, sub-categorize that into things like system call, or general device related interfaces and information. There might be things somewhere in the category of 'Physics', maybe in the sub-category of 'Models', or some 'Algorithm' sub-category that get used to make device drivers dynamically (like knowing the details of how to specify the right PWM duty cycle in order to get a servo motor to be at a certain position). All of this is information that a computer-jumping sentient robot may want to consider when packing its bags for another host system. Having hardware interfaces (or information very specific to them) is a matter of physical capabilities that can be controlled, and means nothing (except maybe as a kind of communicable experience) on another system, whereas things like intent and other information can be worthwhile things to send over.
@@ -112,4 +142,16 @@ Before I get into what the implementation of this looks like in the SEMAK system
 </ul>
 I did mention that this projects whole purpose is to make AI easier. By coupling knowledge with execution, it makes it easier to do things like issue general voice commands and have that translate right into code getting executed, or questions getting asked (and maybe answered for the system to deterministically improve its knowledge of the world), which involves sub-sequences of sound data getting mapped to string words (by far the biggest issue that remains), which are getting mapped to categories, which ultimately map to code.
 </p> -->
-</body></html>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>MainIntelligence, Brockville, Ontario. <a href="mailto:sketch@mainintelligence.org">sketch@mainintelligence.org</a></span>
+    <span>Prefer different colours? <a href="/Color/colorpage.html">Customize the theme</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
