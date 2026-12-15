@@ -1,23 +1,17 @@
 
-const ElementSpecs = ['m', 'box', 'nav', 'active', 'target'];
+// ElementSpecs, GetBackgroundVar, GetTextVar and GetVar come from colorcli.js,
+// which every page loads first.
 
-function GetBackgroundVar(spec) { return '--color-' + spec + 'bg'; }
-function GetTextVar(spec) { return '--color-' + spec + 'txt'; }
+// Must match the defaults in /Common/main.css
+const BGDefaults = ['10172a', '172036', '131a2e', '272b5e', '958dff'];
+const TXTDefaults = ['dde3ee', 'dde3ee', 'dde3ee', 'cdc8ff', '10172a'];
 
-const BGDefaults = ['000000', '002869', '8000ff', '902000', 'd04000'];
-const TXTDefaults = ['008000', 'ffffff', 'ffffff', 'ffffff', 'ffffff'];
+// Saved under a new key so colours chosen for the old design don't carry over.
+const ThemeKey = 'theme';
 
 function GetMinimum(v1, v2) {
 	if (v1 <= v2) { return v1; }
 	else { return v2; }
-}
-
-function GetVar(id) {
-if ((id & 1) == 0) {
-	return GetBackgroundVar(ElementSpecs[id >> 1]);
-} else {
-	return GetTextVar(ElementSpecs[id >> 1]);
-}
 }
 
 class ColorSetter {
@@ -25,7 +19,7 @@ class ColorSetter {
 constructor() {
 this.root = document.querySelector(':root').style;
 this.hexc = Array();
-this.colorstr = localStorage.colors;
+this.colorstr = localStorage[ThemeKey];
 
 if (this.colorstr) {
 	let hexvs = this.colorstr;
@@ -50,11 +44,12 @@ SaveCookie() {
 	for (let i=0; i<10; i++) {
 		this.colorstr += this.hexc[i];
 	}
-	localStorage.colors = this.colorstr;
+	localStorage[ThemeKey] = this.colorstr;
 }
 
-//Reset everything to the default
+//Reset everything to the default (and forget the saved theme)
 Reset() {
+localStorage.removeItem(ThemeKey);
 for (let i = 0; i < 5; i++) {
 	//this.colors[i<<1] = GetColor(BGDefaults[i]);
 	//this.colors[(i<<1)+1] = GetColor(TXTDefaults[i]);

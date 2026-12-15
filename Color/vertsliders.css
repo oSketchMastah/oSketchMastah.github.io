@@ -1,24 +1,73 @@
-:root {
-  --color-chosen: #808080;
+/* Theme page */
+:root { --color-chosen: #808080; }
+
+.picker {
+	display: grid;
+	grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+	gap: 2rem 3rem;
+	align-items: start;
+	background: var(--color-boxbg);
+	color: var(--color-boxtxt);
+	border: 1px solid var(--rule);
+	border-radius: 8px;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	font-family: var(--font-ui);
 }
 
-#color-box {
- background-color: var(--color-chosen);
- width: 25vw;
+.swatch {
+	aspect-ratio: 4 / 3;
+	border-radius: 6px;
+	background: var(--color-chosen);
+	border: 1px solid var(--rule);
+	display: flex;
+	align-items: flex-end;
+	padding: 0.75rem;
+}
+.swatch output {
+	background: var(--color-boxbg);
+	color: var(--color-boxtxt);
+	border-radius: 4px;
+	padding: 0.25rem 0.6rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
 }
 
-.vertical-slider {
-  display: inline-block;
-  width: 12.5vw;
-  height: 20vh;
-  padding: 0;
-  float: left;
+.sliders { display: grid; gap: 1.1rem; }
+.slider label {
+	display: flex;
+	justify-content: space-between;
+	font-weight: 600;
+	font-size: 0.95rem;
+	margin-bottom: 0.3rem;
 }
+.slider label span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.slider input { width: 100%; accent-color: var(--accent); }
 
-.vertical-slider input {
-  width: 20vh;
-  height: 20px;
-  margin: 0;
- transform-origin: 10vh 10vh;
- transform: rotate(-90deg);
+.targets { margin-top: 2.5rem; }
+.targets table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); }
+.targets th, .targets td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.targets th { font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+.targets td:first-child { font-weight: 600; padding-left: 3.75rem; position: relative; }
+.chip {
+	position: absolute;
+	left: 0.5rem;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 2.5rem;
+	height: 2.5rem;
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+	border: 1px solid var(--rule);
+	font-weight: 600;
+}
+.targets td small { display: block; font-weight: 400; color: var(--muted); }
+.targets button { font-size: 0.85rem; padding: 0.45rem 0.8rem; }
+
+.save-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1.75rem; }
+.save-bar .status { color: var(--muted); font-family: var(--font-ui); font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+	.picker { grid-template-columns: 1fr; }
+	.targets th:nth-child(1), .targets td:nth-child(1) { width: 40%; }
 }

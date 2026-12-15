@@ -1,110 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- ******************************************************************** Head ********************************************************************** -->
 <head>
-<title>MainIntelligence.org</title>
-<meta name="description" content="Choose the colors for the website">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme | MainIntelligence</title>
+<meta name="description" content="Choose the colours for the website">
 <meta name="keywords" content="color, picker, mainintelligence">
-<meta property="og:title" content="MainIntelligence.org color picker">
-<script type="text/javascript" src="/common.js"></script>
+<meta property="og:title" content="MainIntelligence.org colour picker">
+<link rel="icon" href="/Common/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+<link rel="stylesheet" href="/Common/main.css">
+<link rel="stylesheet" href="/Common/nav.css">
 <link rel="stylesheet" href="vertsliders.css">
-<script type="text/javascript" src="ColorSetter.js"> </script>
-<script type="text/javascript" src="colorpick.js"> </script>
-<script type="text/javascript" src="colorpage.js"> </script>
+<script src="/Color/colorcli.js"></script>
+<script src="/common.js"></script>
+<script src="ColorSetter.js"></script>
+<script src="colorpick.js"></script>
+<script src="colorpage.js"></script>
 </head>
-<!-- ******************************************************************** Body ********************************************************************** -->
 <body>
-<nav class="topnav"> 
-<div class="navClassCont">
-<p> Navigate </p>
-<div class="dropTopNav">
-<p> Nowhere to go </p>
-</div>
-</div>
-<div class="navClassCont" style="left: 50vw;">
-<a href="https://www.mainintelligence.org/"> Home </a>
-</div>
-</nav>
 
-<div class="main_title">
-<h1>Colour Picker 9000</h1>
-</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">MI</span>MainIntelligence</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/Service/CompSvc.html">Computer help</a></li>
+        <li><a href="/Proj/SEMAK/DIBKOFSEMA.html">SEMAK project</a></li>
+        <li><a href="/Color/colorpage.html" aria-current="page">Theme</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<div id="colorarea" style="border: solid white">
-<p>Pick the sites colors with Red, Green, Blue, and Brightness sliders</p>
-<p> R G B Br </p> 
-<p> = (
-<span id="RedV">128</span>,
-<span id="GreenV">128</span>,
-<span id="BlueV">128</span>,
-<span id="BrightV">1</span>x
-) </p>
-<p>-> (R G B) </p><p>
-= (
-<span id="RedVT">128</span>,
-<span id="GreenVT">128</span>,
-<span id="BlueVT">128</span>
-) = 
-<span id="hex-chosen">#808080</span>
-</p>
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Customize the theme</h1>
+      <p class="lede">Mix a colour, apply it to any part of the site, then save it. Your choice is stored in this browser only.</p>
+    </div>
 
-<div style="white-space: nowrap; min-height: 21vh;">
-<span class="vertical-slider">
-<input type="range" id="Red" min="0" max="255"/>
-</span>
-<span class="vertical-slider">
-<input type="range" id="Green" min="0" max="255"/>
-</span>
-<span class="vertical-slider">
-<input type="range" id="Blue", min="0" max="255"/>
-</span>
-<span class="vertical-slider">
-<input type="range" id="Brightness", min="-4" max="4" step="0.125"/>
-</span>
-<div id="color-box" style="float:left; height: 20vh"> </div>
+    <section class="picker" id="colorarea" aria-label="Colour mixer">
+      <div class="swatch" id="color-box"><output id="hex-chosen">#808080</output></div>
+      <div class="sliders">
+        <div class="slider">
+          <label for="Red">Red <span id="RedV">128</span></label>
+          <input type="range" id="Red" min="0" max="255">
+        </div>
+        <div class="slider">
+          <label for="Green">Green <span id="GreenV">128</span></label>
+          <input type="range" id="Green" min="0" max="255">
+        </div>
+        <div class="slider">
+          <label for="Blue">Blue <span id="BlueV">128</span></label>
+          <input type="range" id="Blue" min="0" max="255">
+        </div>
+        <div class="slider">
+          <label for="Brightness">Brightness <span><span id="BrightnessV">1</span>×</span></label>
+          <input type="range" id="Brightness" min="-4" max="4" step="0.125" value="0">
+        </div>
+      </div>
+    </section>
 
-</div>
+    <section class="targets" aria-labelledby="apply-heading">
+      <h2 id="apply-heading">Apply the colour</h2>
+      <table>
+        <thead><tr><th scope="col">Part of the site</th><th scope="col">Background</th><th scope="col">Text</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="chip" style="background: var(--color-mbg); color: var(--color-mtxt)" aria-hidden="true">Aa</span>Page<small>Background and main text</small></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(0, cp.hexcode)">Set background</button></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(1, cp.hexcode)">Set text</button></td>
+          </tr>
+          <tr>
+            <td><span class="chip" style="background: var(--color-boxbg); color: var(--color-boxtxt)" aria-hidden="true">Aa</span>Panels<small>Boxes, maths and cards</small></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(2, cp.hexcode)">Set background</button></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(3, cp.hexcode)">Set text</button></td>
+          </tr>
+          <tr>
+            <td><span class="chip" style="background: var(--color-navbg); color: var(--color-navtxt)" aria-hidden="true">Aa</span>Header<small>Top navigation bar</small></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(4, cp.hexcode)">Set background</button></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(5, cp.hexcode)">Set text</button></td>
+          </tr>
+          <tr>
+            <td><span class="chip" style="background: var(--color-activebg); color: var(--color-activetxt)" aria-hidden="true">Aa</span>Highlight<small>Current page and hover in the header</small></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(6, cp.hexcode)">Set background</button></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(7, cp.hexcode)">Set text</button></td>
+          </tr>
+          <tr>
+            <td><span class="chip" style="background: var(--color-targetbg); color: var(--color-targettxt)" aria-hidden="true">Aa</span>Accent<small>Links and buttons</small></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(8, cp.hexcode)">Set background</button></td>
+            <td><button type="button" class="button secondary" onclick="cp.setr.SetColor(9, cp.hexcode)">Set text</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="save-bar">
+        <button type="button" onclick="cp.setr.SaveCookie(); document.getElementById('theme-status').textContent = 'Theme saved.'">Save theme</button>
+        <button type="button" class="button secondary" onclick="cp.setr.Reset(); document.getElementById('theme-status').textContent = 'Restored the default theme.'">Restore default</button>
+        <span class="status" id="theme-status" role="status"></span>
+      </div>
+    </section>
+  </div>
+</main>
 
-<hr>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>MainIntelligence, Brockville, Ontario. <a href="mailto:sketch@mainintelligence.org">sketch@mainintelligence.org</a></span>
+    <span><a href="/">Back to home</a></span>
+  </div>
+</footer>
 
-<div style="padding: 1px">
-<button onclick="cp.setr.SaveCookie()">Save</button> <button onclick="cp.setr.Reset()">Reset</button> <span>Set as:</span>
-
-<p> Background color:
-<button onclick='cp.setr.SetColor(0,cp.hexcode)'>main</button>
-<button onclick='cp.setr.SetColor(2,cp.hexcode)'>box</button>
-<button onclick='cp.setr.SetColor(4,cp.hexcode)'>nav bar</button>
-<button onclick='cp.setr.SetColor(6,cp.hexcode)'>open nav</button>
-<button onclick='cp.setr.SetColor(8,cp.hexcode)'>nav link</button>
-</p>
-<p> Text Color:
-<button onclick='cp.setr.SetColor(1,cp.hexcode)' style="background-color: var(--color-mbg); color: var(--color-mtxt)">main</button>
-<button onclick='cp.setr.SetColor(3,cp.hexcode)' style="background-color: var(--color-boxbg); color: var(--color-boxtxt)">box</button>
-<button onclick='cp.setr.SetColor(5,cp.hexcode)' style="background-color: var(--color-navbg); color: var(--color-navtxt)">nav bar</button>
-<button onclick='cp.setr.SetColor(7,cp.hexcode)' style="background-color: var(--color-activebg); color: var(--color-activetxt)">open nav</button>
-<button onclick='cp.setr.SetColor(9,cp.hexcode)' style="background-color: var(--color-targetbg); color: var(--color-targettxt)">nav link</button>
-</p>
-<!--
-<p>Auto-Setters (change text based on background): </p>
-<p>
-monochrome-compliment:
-<button>main</button> 
-<button>box</button>
-<button>nav bar</button>
-<button>open nav</button>
-<button>nav link</button>
-</p><p>
-true-compliment: 
-<button>main</button> 
-<button>box</button>
-<button>nav bar</button>
-<button>open nav</button>
-<button>nav link</button>
-</p>
--->
-</div>
-</div>
-	
 </body>
-<!-- *********************************************************************************************************************************************** -->
 </html>
